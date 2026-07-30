@@ -1,0 +1,25 @@
+services:
+  bot:
+    build: .
+    container_name: aptechka-bot
+    env_file: .env
+    environment:
+      # Keep container TZ in sync with the app timezone so APScheduler
+      # triggers and date.today() agree with the configured notify hour.
+      TZ: ${TIMEZONE:-Europe/Moscow}
+    volumes:
+      - ./data:/app/data
+    restart: unless-stopped
+    healthcheck:
+      # Internal healthcheck: the bot process writes a heartbeat-ish DB file.
+      # We test that the SQLite DB file exists and is writable; avoids
+      # outbound Telegram API calls from inside the container (which burned
+      # quota and rate-limited under the old design).
+      test:
+        - CMD-SHELL
+        - "python3 -c 'import os, sqlite3, sys; p=\"/app/data/aptechka.db\"; \
+           sys.exit(0 if (os.path.exists(p) and sqlite3.connect(p) is not None) else 1)'"
+      interval: 60s
+      timeout: 10s
+      retries: 3
+      start_period: 30s

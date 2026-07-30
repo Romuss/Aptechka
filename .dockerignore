@@ -1,0 +1,37 @@
+# Environment files (NEVER bake the real token into the image)
+.env
+.env.local
+.env.*.local
+
+# VCS / metadata
+.git
+.gitignore
+.gitattributes
+
+# Python caches and virtualenvs (image installs deps via requirements.txt)
+__pycache__/
+*.pyc
+*.pyo
+.venv/
+venv/
+
+# Local SQLite database — must NOT be baked into the image (mounted as volume)
+data/
+*.db
+*.db-wal
+*.db-shm
+*.sqlite3
+
+# Local architecture notes (private)
+plans/
+
+# OS / IDE
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# Docs are not needed in the runtime image
+README.md
