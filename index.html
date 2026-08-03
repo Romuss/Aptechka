@@ -1,0 +1,462 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Аптечка — бот для учёта домашних лекарств в Telegram</title>
+<meta name="description" content="Telegram-бот «Аптечка»: следит за сроками годности лекарств, напоминает о вскрытии, помогает искать препараты по категориям. Бесплатно, открытый код, без рекламы.">
+<meta name="keywords" content="аптечка бот телеграм, напоминание принять лекарства, срок годности лекарств бот, домашняя аптечка, medicine reminder telegram bot">
+
+<meta property="og:type" content="website">
+<meta property="og:title" content="Aptechka — бот для учёта домашних лекарств">
+<meta property="og:description" content="Следит за сроками годности, напоминает о вскрытии, ищет лекарства по категориям. Telegram-бот с открытым кодом.">
+<meta property="og:locale" content="ru_RU">
+<meta name="twitter:card" content="summary">
+
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600;9..144,700&family=Inter:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap');
+
+  :root{
+    --bg: #eef2ec;
+    --surface: #ffffff;
+    --ink: #16261c;
+    --ink-soft: #4b5c50;
+    --line: #d7ddd3;
+    --coral: #e2593f;
+    --mint: #4f8b6b;
+    --mint-deep: #2f5c42;
+    --gold: #c9973b;
+    --shadow: 0 1px 2px rgba(22,38,28,0.06), 0 8px 24px rgba(22,38,28,0.05);
+  }
+
+  *{ box-sizing:border-box; margin:0; padding:0; }
+  html{ scroll-behavior:smooth; }
+  body{
+    background:var(--bg);
+    color:var(--ink);
+    font-family:'Inter',sans-serif;
+    line-height:1.5;
+    -webkit-font-smoothing:antialiased;
+  }
+
+  .wrap{ max-width:1080px; margin:0 auto; padding:0 24px; }
+
+  h1,h2,h3{ font-family:'Fraunces',serif; font-weight:600; line-height:1.08; letter-spacing:-0.01em; }
+
+  a{ color:inherit; }
+
+  /* ---- topbar ---- */
+  .topbar{
+    position:sticky; top:0; z-index:50;
+    background:rgba(238,242,236,0.85);
+    backdrop-filter:blur(10px);
+    border-bottom:1px solid var(--line);
+  }
+  .topbar-inner{
+    display:flex; align-items:center; justify-content:space-between;
+    padding:16px 24px;
+  }
+  .logo{ display:flex; align-items:center; gap:10px; font-family:'Fraunces',serif; font-weight:600; font-size:1.15rem; }
+  .logo-mark{
+    width:30px; height:30px; border-radius:9px;
+    background:var(--mint-deep);
+    display:flex; align-items:center; justify-content:center;
+    color:#fff; font-size:15px;
+  }
+  .lang-toggle{
+    display:flex; gap:2px; background:var(--surface); border:1px solid var(--line);
+    border-radius:999px; padding:3px; box-shadow:var(--shadow);
+  }
+  .lang-toggle button{
+    border:none; background:transparent; padding:6px 14px; border-radius:999px;
+    font:600 0.78rem/1 'Inter',sans-serif; letter-spacing:0.04em; cursor:pointer;
+    color:var(--ink-soft); transition:.2s;
+  }
+  .lang-toggle button.active{ background:var(--mint-deep); color:#fff; }
+
+  /* ---- hero ---- */
+  .hero{ padding:76px 0 40px; }
+  .hero-grid{ display:grid; grid-template-columns:1.1fr 0.9fr; gap:56px; align-items:center; }
+  .eyebrow{
+    display:inline-flex; align-items:center; gap:8px;
+    font:600 0.78rem/1 'IBM Plex Mono',monospace; letter-spacing:0.06em; text-transform:uppercase;
+    color:var(--mint-deep); background:#e2ece2; border:1px solid #cfe1cf;
+    padding:6px 12px; border-radius:999px; margin-bottom:22px;
+  }
+  .eyebrow-dot{ width:6px; height:6px; border-radius:50%; background:var(--coral); }
+  h1{ font-size:clamp(2.3rem, 4.5vw, 3.4rem); margin-bottom:20px; color:var(--ink); }
+  h1 em{ font-style:italic; color:var(--mint-deep); }
+  .hero p.lead{ font-size:1.08rem; color:var(--ink-soft); max-width:46ch; margin-bottom:32px; }
+
+  .cta-row{ display:flex; gap:14px; flex-wrap:wrap; }
+  .btn{
+    display:inline-flex; align-items:center; gap:8px;
+    padding:14px 24px; border-radius:12px; font:600 0.95rem/1 'Inter',sans-serif;
+    text-decoration:none; border:1px solid transparent; transition:.2s;
+  }
+  .btn-primary{ background:var(--mint-deep); color:#fff; box-shadow:var(--shadow); }
+  .btn-primary:hover{ background:#254a34; transform:translateY(-1px); }
+  .btn-ghost{ background:var(--surface); border-color:var(--line); color:var(--ink); }
+  .btn-ghost:hover{ border-color:var(--mint-deep); }
+
+  .hero-note{ margin-top:16px; font-size:0.83rem; color:var(--ink-soft); font-family:'IBM Plex Mono',monospace; }
+
+  /* ---- blister visual ---- */
+  .blister{
+    position:relative; aspect-ratio:1/1.05; background:var(--surface);
+    border-radius:24px; box-shadow:var(--shadow); border:1px solid var(--line);
+    padding:22px; display:grid; grid-template-columns:repeat(3,1fr); gap:12px;
+  }
+  .pill{
+    border-radius:50%; aspect-ratio:1;
+    display:flex; align-items:center; justify-content:center;
+    font-size:1.35rem; position:relative;
+    background:radial-gradient(circle at 32% 28%, #ffffff, #eef2ec 70%);
+    border:1px solid var(--line);
+  }
+  .pill::after{
+    content:''; position:absolute; inset:5px; border-radius:50%;
+    border:1px dashed rgba(22,38,28,0.14);
+  }
+  .pill.warn{ background:radial-gradient(circle at 32% 28%, #fff, #fbe4de 75%); border-color:#f0c1b4; }
+  .pill.ok{ background:radial-gradient(circle at 32% 28%, #fff, #e2ece2 75%); border-color:#cfe1cf; }
+  .pill.gold{ background:radial-gradient(circle at 32% 28%, #fff, #f5e6c8 75%); border-color:#e6cc93; }
+  .blister-caption{
+    position:absolute; bottom:-14px; left:22px; right:22px;
+    background:var(--ink); color:#fff; border-radius:10px; padding:10px 14px;
+    font:500 0.78rem/1.3 'IBM Plex Mono',monospace; display:flex; justify-content:space-between; gap:10px;
+    box-shadow:var(--shadow);
+  }
+  .blister-caption b{ color:#a8d9bb; font-weight:600; }
+
+  /* ---- section shared ---- */
+  section{ padding:64px 0; }
+  .section-head{ max-width:52ch; margin-bottom:44px; }
+  .section-head .eyebrow{ margin-bottom:14px; }
+  .section-head h2{ font-size:clamp(1.7rem,3vw,2.3rem); margin-bottom:14px; }
+  .section-head p{ color:var(--ink-soft); font-size:1.02rem; }
+
+  /* ---- features ---- */
+  .feature-grid{ display:grid; grid-template-columns:repeat(3,1fr); gap:18px; }
+  .feature-card{
+    background:var(--surface); border:1px solid var(--line); border-radius:18px;
+    padding:26px 22px; box-shadow:var(--shadow);
+  }
+  .feature-icon{
+    width:42px; height:42px; border-radius:12px; background:#e2ece2;
+    display:flex; align-items:center; justify-content:center; font-size:1.2rem; margin-bottom:16px;
+  }
+  .feature-card h3{ font-size:1.08rem; margin-bottom:8px; font-weight:600; }
+  .feature-card p{ color:var(--ink-soft); font-size:0.92rem; }
+
+  /* ---- categories strip ---- */
+  .strip{
+    display:flex; flex-wrap:wrap; gap:10px; margin-top:8px;
+  }
+  .chip{
+    display:inline-flex; align-items:center; gap:7px;
+    background:var(--surface); border:1px solid var(--line); border-radius:999px;
+    padding:8px 14px; font-size:0.86rem; font-weight:500; box-shadow:var(--shadow);
+  }
+
+  /* ---- how it works ---- */
+  .steps{ display:grid; grid-template-columns:repeat(4,1fr); gap:0; position:relative; }
+  .step{ position:relative; padding:0 18px 0 0; }
+  .step-num{
+    font-family:'IBM Plex Mono',monospace; font-size:0.78rem; color:var(--mint-deep);
+    background:#e2ece2; width:26px; height:26px; border-radius:50%;
+    display:flex; align-items:center; justify-content:center; margin-bottom:14px; font-weight:600;
+  }
+  .step h3{ font-size:1rem; margin-bottom:6px; }
+  .step p{ font-size:0.87rem; color:var(--ink-soft); }
+
+  /* ---- trust ---- */
+  .trust{ background:var(--ink); color:#eef2ec; border-radius:24px; padding:48px; }
+  .trust-grid{ display:grid; grid-template-columns:repeat(3,1fr); gap:28px; }
+  .trust h2{ color:#fff; font-size:clamp(1.5rem,2.6vw,2rem); margin-bottom:10px; }
+  .trust > p{ color:#b9c4bb; max-width:50ch; margin-bottom:36px; }
+  .trust-item h3{ font-size:0.95rem; font-weight:600; color:#fff; margin-bottom:6px; }
+  .trust-item p{ font-size:0.86rem; color:#a3b0a4; }
+  .trust-icon{ font-size:1.1rem; margin-bottom:10px; }
+
+  /* ---- final cta ---- */
+  .final-cta{ text-align:center; padding:80px 0 96px; }
+  .final-cta h2{ font-size:clamp(1.8rem,3.4vw,2.6rem); margin-bottom:16px; }
+  .final-cta p{ color:var(--ink-soft); max-width:46ch; margin:0 auto 32px; }
+
+  footer{ border-top:1px solid var(--line); padding:28px 0; }
+  .footer-inner{ display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:12px; font-size:0.82rem; color:var(--ink-soft); }
+  .footer-inner a{ text-decoration:none; }
+  .footer-inner a:hover{ text-decoration:underline; }
+
+  [data-lang="en"]{ display:none; }
+  html.lang-en [data-lang="ru"]{ display:none; }
+  html.lang-en [data-lang="en"]{ display:initial; }
+  html.lang-en .hero-grid [data-lang="en"]{ display:block; }
+  html.lang-en .lead[data-lang="en"]{ display:block; }
+
+  @media (max-width: 860px){
+    .hero-grid{ grid-template-columns:1fr; }
+    .feature-grid{ grid-template-columns:1fr 1fr; }
+    .steps{ grid-template-columns:1fr 1fr; row-gap:28px; }
+    .trust-grid{ grid-template-columns:1fr; }
+    .trust{ padding:32px 24px; }
+  }
+  @media (max-width: 560px){
+    .feature-grid{ grid-template-columns:1fr; }
+    .steps{ grid-template-columns:1fr; }
+    .hero{ padding:52px 0 32px; }
+  }
+</style>
+</head>
+<body>
+
+<div class="topbar">
+  <div class="wrap topbar-inner">
+    <div class="logo"><span class="logo-mark">+</span> Aptechka</div>
+    <div class="lang-toggle">
+      <button id="btn-ru" class="active" onclick="setLang('ru')">RU</button>
+      <button id="btn-en" onclick="setLang('en')">EN</button>
+    </div>
+  </div>
+</div>
+
+<header class="hero">
+  <div class="wrap hero-grid">
+    <div>
+      <div class="eyebrow"><span class="eyebrow-dot"></span> <span data-lang="ru">Telegram-бот · открытый код</span><span data-lang="en">Telegram bot · open source</span></div>
+
+      <h1 data-lang="ru">Ваша аптечка,<br>которая сама <em>следит за сроками</em></h1>
+      <h1 data-lang="en" style="display:none">Your medicine cabinet,<br>that <em>tracks itself</em></h1>
+
+      <p class="lead" data-lang="ru">Бот заносит лекарства в общий список семьи, помнит дату вскрытия каждой упаковки и заранее пишет, если что-то скоро испортится.</p>
+      <p class="lead" data-lang="en" style="display:none">Log your family's medicine in one shared list. The bot remembers when each pack was opened and warns you before anything expires.</p>
+
+      <div class="cta-row">
+        <a href="https://t.me/aptechka_personal_bot" class="btn btn-primary" data-lang="ru">Открыть в Telegram →</a>
+        <a href="https://t.me/aptechka_personal_bot" class="btn btn-primary" data-lang="en" style="display:none">Open in Telegram →</a>
+        <a href="https://github.com/Romuss/Aptechka" class="btn btn-ghost" data-lang="ru">Исходный код на GitHub</a>
+        <a href="https://github.com/Romuss/Aptechka" class="btn btn-ghost" data-lang="en" style="display:none">View source on GitHub</a>
+      </div>
+
+      <div class="hero-note" data-lang="ru">бесплатно · без рекламы · доступ только для своих</div>
+      <div class="hero-note" data-lang="en" style="display:none">free · no ads · access limited to invited users</div>
+    </div>
+
+    <div class="blister">
+      <div class="pill warn">🌡️</div>
+      <div class="pill ok">👂</div>
+      <div class="pill gold">🤧</div>
+      <div class="pill ok">👄</div>
+      <div class="pill warn">🩹</div>
+      <div class="pill ok">🫃</div>
+      <div class="pill gold">👃</div>
+      <div class="pill ok">🧴</div>
+      <div class="pill warn">❤️</div>
+      <div class="blister-caption">
+        <span data-lang="ru">истекает <b>через 6 дней</b></span>
+        <span data-lang="en" style="display:none">expires <b>in 6 days</b></span>
+        <span>·</span>
+        <span data-lang="ru">11 категорий</span>
+        <span data-lang="en" style="display:none">11 categories</span>
+      </div>
+    </div>
+  </div>
+</header>
+
+<section id="features">
+  <div class="wrap">
+    <div class="section-head">
+      <div class="eyebrow"><span class="eyebrow-dot"></span> <span data-lang="ru">Возможности</span><span data-lang="en" style="display:none">Features</span></div>
+      <h2 data-lang="ru">Всё, что нужно домашней аптечке</h2>
+      <h2 data-lang="en" style="display:none">Everything a home medicine cabinet needs</h2>
+      <p data-lang="ru">Не таблица в заметках, а бот, который сам напоминает о себе.</p>
+      <p data-lang="en" style="display:none">Not a spreadsheet you forget — a bot that reminds you first.</p>
+    </div>
+
+    <div class="feature-grid">
+      <div class="feature-card">
+        <div class="feature-icon">🔓</div>
+        <h3 data-lang="ru">Отметка вскрытия</h3>
+        <h3 data-lang="en" style="display:none">Track when opened</h3>
+        <p data-lang="ru">Один тап на карточке — и бот сам считает срок годности после вскрытия упаковки.</p>
+        <p data-lang="en" style="display:none">One tap on a card, and the bot tracks the shorter shelf life after opening.</p>
+      </div>
+      <div class="feature-card">
+        <div class="feature-icon">🔔</div>
+        <h3 data-lang="ru">Уведомления без спама</h3>
+        <h3 data-lang="en" style="display:none">Reminders, not spam</h3>
+        <p data-lang="ru">Ежедневная сводка в 9:00 и почасовая проверка сроков с дедупликацией.</p>
+        <p data-lang="en" style="display:none">One daily digest at 9am, plus hourly checks with de-duplication.</p>
+      </div>
+      <div class="feature-card">
+        <div class="feature-icon">🔍</div>
+        <h3 data-lang="ru">Умный поиск</h3>
+        <h3 data-lang="en" style="display:none">Smart search</h3>
+        <p data-lang="ru">Найдёт «глазные капли», даже если в названии нет слова «глаз».</p>
+        <p data-lang="en" style="display:none">Finds "ear drops" even if the brand name doesn't say "ear".</p>
+      </div>
+      <div class="feature-card">
+        <div class="feature-icon">👶</div>
+        <h3 data-lang="ru">Детский раздел</h3>
+        <h3 data-lang="en" style="display:none">Kids' section</h3>
+        <p data-lang="ru">Отдельный флаг и раздел для детских лекарств — не перепутать в темноте ночью.</p>
+        <p data-lang="en" style="display:none">A separate flag and view for children's medicine — no mix-ups at 3am.</p>
+      </div>
+      <div class="feature-card">
+        <div class="feature-icon">📊</div>
+        <h3 data-lang="ru">Сводка одним взглядом</h3>
+        <h3 data-lang="en" style="display:none">Summary at a glance</h3>
+        <p data-lang="ru">Сколько всего лекарств, что просрочено, что истекает — без ручного пересчёта.</p>
+        <p data-lang="en" style="display:none">Total count, expired, expiring soon — no manual counting.</p>
+      </div>
+      <div class="feature-card">
+        <div class="feature-icon">🔒</div>
+        <h3 data-lang="ru">Приватность по умолчанию</h3>
+        <h3 data-lang="en" style="display:none">Private by default</h3>
+        <p data-lang="ru">Доступ только у доверенных Telegram ID. Список лекарств — не для чужих глаз.</p>
+        <p data-lang="en" style="display:none">Access limited to trusted Telegram IDs. Your list stays yours.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="categories">
+  <div class="wrap">
+    <div class="section-head">
+      <div class="eyebrow"><span class="eyebrow-dot"></span> <span data-lang="ru">Категории и формы</span><span data-lang="en" style="display:none">Categories &amp; forms</span></div>
+      <h2 data-lang="ru">Разложено, как в настоящей аптечке</h2>
+      <h2 data-lang="en" style="display:none">Organized like a real cabinet</h2>
+    </div>
+    <div class="strip" data-lang="ru">
+      <span class="chip">👂 ухо</span><span class="chip">👄 горло</span><span class="chip">👃 нос</span>
+      <span class="chip">🫃 живот</span><span class="chip">🌡️ температура</span><span class="chip">🤧 аллергия</span>
+      <span class="chip">💊 боль</span><span class="chip">❤️ сердце</span><span class="chip">🧴 кожа</span>
+      <span class="chip">🩹 первая помощь</span><span class="chip">📦 прочее</span>
+    </div>
+    <div class="strip" data-lang="en" style="display:none">
+      <span class="chip">👂 ear</span><span class="chip">👄 throat</span><span class="chip">👃 nose</span>
+      <span class="chip">🫃 stomach</span><span class="chip">🌡️ fever</span><span class="chip">🤧 allergy</span>
+      <span class="chip">💊 pain</span><span class="chip">❤️ heart</span><span class="chip">🧴 skin</span>
+      <span class="chip">🩹 first aid</span><span class="chip">📦 other</span>
+    </div>
+  </div>
+</section>
+
+<section id="how">
+  <div class="wrap">
+    <div class="section-head">
+      <div class="eyebrow"><span class="eyebrow-dot"></span> <span data-lang="ru">Как это работает</span><span data-lang="en" style="display:none">How it works</span></div>
+      <h2 data-lang="ru">Три минуты на настройку</h2>
+      <h2 data-lang="en" style="display:none">Three minutes to set up</h2>
+    </div>
+    <div class="steps">
+      <div class="step">
+        <div class="step-num">01</div>
+        <h3 data-lang="ru">Открой бота</h3>
+        <h3 data-lang="en" style="display:none">Open the bot</h3>
+        <p data-lang="ru">Нажми /start в Telegram</p>
+        <p data-lang="en" style="display:none">Tap /start in Telegram</p>
+      </div>
+      <div class="step">
+        <div class="step-num">02</div>
+        <h3 data-lang="ru">Добавь лекарства</h3>
+        <h3 data-lang="en" style="display:none">Add your medicine</h3>
+        <p data-lang="ru">Мастер на 8 шагов: название, форма, категория, срок</p>
+        <p data-lang="en" style="display:none">An 8-step wizard: name, form, category, expiry</p>
+      </div>
+      <div class="step">
+        <div class="step-num">03</div>
+        <h3 data-lang="ru">Отмечай вскрытие</h3>
+        <h3 data-lang="en" style="display:none">Mark when opened</h3>
+        <p data-lang="ru">Один тап — бот запомнит дату</p>
+        <p data-lang="en" style="display:none">One tap and the date is saved</p>
+      </div>
+      <div class="step">
+        <div class="step-num">04</div>
+        <h3 data-lang="ru">Получай напоминания</h3>
+        <h3 data-lang="en" style="display:none">Get reminded</h3>
+        <p data-lang="ru">Ежедневная сводка и предупреждения о сроках</p>
+        <p data-lang="en" style="display:none">Daily digest plus expiry warnings</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="trust">
+  <div class="wrap">
+    <div class="trust">
+      <div class="eyebrow" style="background:rgba(255,255,255,0.08); border-color:rgba(255,255,255,0.15); color:#a8d9bb;"><span class="eyebrow-dot"></span> <span data-lang="ru">Безопасность</span><span data-lang="en" style="display:none">Security</span></div>
+      <h2 data-lang="ru">Сделано без компромиссов по данным</h2>
+      <h2 data-lang="en" style="display:none">Built without cutting corners on data</h2>
+      <p data-lang="ru">Открытый код на GitHub — можно проверить каждую строчку, развернуть на своём сервере и ничего никому не отправлять.</p>
+      <p data-lang="en" style="display:none">Open source on GitHub — audit every line, self-host it, and nothing leaves your own server.</p>
+
+      <div class="trust-grid">
+        <div class="trust-item">
+          <div class="trust-icon">🔒</div>
+          <h3 data-lang="ru">Allowlist-доступ</h3>
+          <h3 data-lang="en" style="display:none">Allowlist access</h3>
+          <p data-lang="ru">Только перечисленные Telegram ID могут пользоваться ботом</p>
+          <p data-lang="en" style="display:none">Only listed Telegram IDs can use the bot</p>
+        </div>
+        <div class="trust-item">
+          <div class="trust-icon">🐳</div>
+          <h3 data-lang="ru">Свой сервер</h3>
+          <h3 data-lang="en" style="display:none">Self-hosted</h3>
+          <p data-lang="ru">Docker-контейнер от непривилегированного пользователя, токен не в образе</p>
+          <p data-lang="en" style="display:none">Docker, runs as non-root, token never baked into the image</p>
+        </div>
+        <div class="trust-item">
+          <div class="trust-icon">📖</div>
+          <h3 data-lang="ru">MIT-лицензия</h3>
+          <h3 data-lang="en" style="display:none">MIT licensed</h3>
+          <p data-lang="ru">Код открыт полностью, форкай и адаптируй под себя</p>
+          <p data-lang="en" style="display:none">Fully open source — fork it, adapt it, run it your way</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="final-cta">
+  <div class="wrap">
+    <h2 data-lang="ru">Аптечка, у которой есть память</h2>
+    <h2 data-lang="en" style="display:none">A medicine cabinet with a memory</h2>
+    <p data-lang="ru">Заведи бота за пару минут — и больше не ищи просроченный сироп методом "понюхать".</p>
+    <p data-lang="en" style="display:none">Set it up in a couple of minutes — stop finding expired syrup by smell.</p>
+    <a href="https://t.me/aptechka_personal_bot" class="btn btn-primary" data-lang="ru">Открыть в Telegram →</a>
+    <a href="https://t.me/aptechka_personal_bot" class="btn btn-primary" data-lang="en" style="display:none">Open in Telegram →</a>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap footer-inner">
+    <span data-lang="ru">© 2026 Aptechka · открытый код на GitHub</span>
+    <span data-lang="en" style="display:none">© 2026 Aptechka · open source on GitHub</span>
+    <a href="https://github.com/Romuss/Aptechka" target="_blank" rel="noopener">github.com/Romuss/Aptechka</a>
+  </div>
+</footer>
+
+<script>
+function setLang(lang){
+  const isEn = lang === 'en';
+  document.documentElement.lang = isEn ? 'en' : 'ru';
+  document.getElementById('btn-ru').classList.toggle('active', !isEn);
+  document.getElementById('btn-en').classList.toggle('active', isEn);
+  document.querySelectorAll('[data-lang]').forEach(el => {
+    const match = el.getAttribute('data-lang') === lang;
+    el.style.display = match ? '' : 'none';
+  });
+  try { localStorage.setItem('aptechka-lang', lang); } catch(e){}
+}
+(function(){
+  let saved = 'ru';
+  try { saved = localStorage.getItem('aptechka-lang') || 'ru'; } catch(e){}
+  setLang(saved);
+})();
+</script>
+
+</body>
+</html>
