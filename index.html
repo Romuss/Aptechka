@@ -4,80 +4,33 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-<!-- Primary Meta Tags — bilingual -->
 <title>Аптечка — бот для учёта домашних лекарств в Telegram | Aptechka Medicine Tracker</title>
-<meta name="description" content="Бесплатный Telegram-бот для учёта домашних лекарств: контроль сроков годности, напоминания о приёме, поиск по категориям, консультант по симптомам. Открытый код, без рекламы. | Free Telegram bot for home medicine tracking: expiry dates, dosage reminders, symptom consultant. Open source, no ads.">
-<meta name="keywords" content="аптечка бот телеграм, напоминание принять лекарства, срок годности лекарств бот, домашняя аптечка, учёт лекарств, телеграм бот аптека, медицина бот, таблетки напоминание, medicine reminder telegram bot, medicine tracker, home pharmacy bot, pill reminder telegram, medicine expiry tracker, dosage reminder bot, telegram health bot, medicine organizer, aptechka bot, ilaç hatırlatma botu, bot de medicamentos telegram, bot para recordatorio de medicamentos, recordatorio de pastillas telegram, botiquín casero telegram, control de medicamentos bot,_bot de farmacia telegram, recordatorio de medicinas, seguimiento de medicinas, vencimiento de medicamentos bot, Medikament Erinnerung Telegram Bot, Hausapotheke Bot, Medikamentenverfolgung, Tabletten Erinnerung, Arzneimittel Ablaufdatum, 药品管理 Telegram 机器人, 药物提醒, 家用药箱, 过期药品追踪, 服药提醒机器人, 家庭药箱管理">
+<meta name="description" content="Бесплатный Telegram-бот для учёта домашних лекарств: контроль сроков годности, напоминания о приёме, поиск по категориям. Открытый код, без рекламы. | Free Telegram bot for home medicine tracking: expiry dates, dosage reminders. Open source.">
+<meta name="keywords" content="аптечка бот телеграм, напоминание принять лекарства, срок годности лекарств, домашняя аптечка, учёт лекарств, medicine reminder telegram bot, medicine tracker, home pharmacy bot, pill reminder, dosage reminder bot, Medikament Erinnerung, Hausapotheke, 药品管理, 药物提醒, 家用药箱, recordatorio de medicamentos, botiquín casero">
 
-<!-- Open Graph / Facebook — bilingual -->
 <meta property="og:type" content="website">
 <meta property="og:title" content="Aptechka — бот для учёта домашних лекарств | Medicine Tracker">
-<meta property="og:description" content="Следит за сроками годности, напоминает о приёме, ищет лекарства по категориям. Open source Telegram bot. | Tracks expiry dates, dosage reminders, symptom consultant.">
+<meta property="og:description" content="Следит за сроками годности, напоминает о приёме. | Tracks expiry dates, dosage reminders. Open source.">
 <meta property="og:locale" content="ru_RU">
 <meta property="og:locale:alternate" content="en_US">
 <meta property="og:locale:alternate" content="es_ES">
 <meta property="og:locale:alternate" content="de_DE">
 <meta property="og:locale:alternate" content="zh_CN">
 <meta property="og:site_name" content="Aptechka">
-
-<!-- Twitter Card -->
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Aptechka — Medicine Tracker Telegram Bot">
-<meta name="twitter:description" content="Free Telegram bot for home medicine tracking: expiry dates, reminders, symptom consultant. Open source.">
-
-<!-- Search Engine Optimization -->
+<meta name="twitter:description" content="Free Telegram bot for home medicine tracking. Open source.">
 <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large">
-<meta name="author" content="Romuss">
-<meta name="language" content="Russian, English">
-<meta name="revisit-after" content="3 days">
-
-<!-- Canonical -->
 <link rel="canonical" href="https://romuss.github.io/Aptechka/">
-
-<!-- Hreflang for bilingual SEO -->
 <link rel="alternate" hreflang="ru" href="https://romuss.github.io/Aptechka/">
 <link rel="alternate" hreflang="en" href="https://romuss.github.io/Aptechka/">
 <link rel="alternate" hreflang="es" href="https://romuss.github.io/Aptechka/">
 <link rel="alternate" hreflang="de" href="https://romuss.github.io/Aptechka/">
 <link rel="alternate" hreflang="zh" href="https://romuss.github.io/Aptechka/">
-<link rel="alternate" hreflang="es" href="https://romuss.github.io/Aptechka/">
-<link rel="alternate" hreflang="de" href="https://romuss.github.io/Aptechka/">
-<link rel="alternate" hreflang="zh" href="https://romuss.github.io/Aptechka/">
 <link rel="alternate" hreflang="x-default" href="https://romuss.github.io/Aptechka/">
 
-<!-- Structured Data — JSON-LD -->
 <script type="application/ld+json">
-{
-  "@context": "https://schema.org",
-  "@type": "SoftwareApplication",
-  "name": "Aptechka — бот для учёта домашних лекарств",
-  "alternateName": "Aptechka Medicine Tracker Bot",
-  "description": "Telegram-бот для учёта домашних лекарств: контроль сроков годности, напоминания о приёме, поиск по категориям, консультант по симптомам. Open source, без рекламы.",
-  "applicationCategory": "HealthApplication",
-  "operatingSystem": "Telegram",
-  "url": "https://t.me/aptechka_personal_bot",
-  "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"},
-  "inLanguage": ["ru", "en"],
-  "featureList": [
-    "Учёт сроков годности лекарств / Medicine expiry tracking",
-    "Напоминания о приёме / Dosage reminders",
-    "Поиск по категориям / Category search",
-    "Консультант по симптомам / Symptom consultant",
-    "Многоязычность RU/EN / Bilingual RU/EN",
-    "Открытый код / Open source"
-  ]
-}
-</script>
-<script type="application/ld+json">
-{
-  "@context": "https://schema.org",
-  "@type": "FAQPage",
-  "mainEntity": [
-    {"@type": "Question", "name": "Что такое бот Аптечка? / What is Aptechka bot?", "acceptedAnswer": {"@type": "Answer", "text": "Аптечка — бесплатный Telegram-бот для учёта домашних лекарств: сроки годности, напоминания, поиск. Aptechka is a free Telegram bot for home medicine tracking with expiry dates, dosage reminders, and symptom consultant."}},
-    {"@type": "Question", "name": "Бот бесплатный? / Is the bot free?", "acceptedAnswer": {"@type": "Answer", "text": "Да, полностью бесплатно, без рекламы, открытый код. Yes, completely free, no ads, open source."}},
-    {"@type": "Question", "name": "Какие языки поддерживает? / What languages?", "acceptedAnswer": {"@type": "Answer", "text": "Русский и английский. Russian and English."}}
-  ]
-}
+{"@context":"https://schema.org","@type":"SoftwareApplication","name":"Aptechka","description":"Telegram bot for home medicine tracking","applicationCategory":"HealthApplication","operatingSystem":"Telegram","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"inLanguage":["ru","en"]}
 </script>
 
 <style>
@@ -131,20 +84,15 @@
     color:#fff; font-size:15px;
   }
   .lang-toggle{
-    display:flex; flex-wrap:wrap; gap:2px; background:var(--surface); border:1px solid var(--line);
+    display:flex; gap:2px; background:var(--surface); border:1px solid var(--line);
     border-radius:999px; padding:3px; box-shadow:var(--shadow);
   }
   .lang-toggle button{
-    border:none; background:transparent; padding:5px 10px; border-radius:999px;
-    font:600 0.72rem/1 'Inter',sans-serif; letter-spacing:0.03em; cursor:pointer;
-    color:var(--ink-soft); transition:.2s; white-space:nowrap;
+    border:none; background:transparent; padding:6px 14px; border-radius:999px;
+    font:600 0.78rem/1 'Inter',sans-serif; letter-spacing:0.04em; cursor:pointer;
+    color:var(--ink-soft); transition:.2s;
   }
   .lang-toggle button.active{ background:var(--mint-deep); color:#fff; }
-
-  @media (max-width: 420px){
-    .lang-toggle button{ padding:4px 7px; font-size:0.68rem; }
-    .topbar-inner{ padding:12px 16px; }
-  }
 
   /* ---- hero ---- */
   .hero{ padding:76px 0 40px; }
@@ -267,9 +215,6 @@
   html.lang-en .hero-grid [data-lang="en"]{ display:block; }
   html.lang-en .lead[data-lang="en"]{ display:block; }
 
-  /* SEO content hidden from visual users but visible to search engines */
-  .seo-only{ position:absolute; left:-9999px; top:-9999px; width:1px; height:1px; overflow:hidden; }
-
   @media (max-width: 860px){
     .hero-grid{ grid-template-columns:1fr; }
     .feature-grid{ grid-template-columns:1fr 1fr; }
@@ -292,8 +237,6 @@
     <div class="lang-toggle">
       <button id="btn-ru" class="active" onclick="setLang('ru')">RU</button>
       <button id="btn-en" onclick="setLang('en')">EN</button>
-      <button id="btn-de" onclick="setLang('de')">DE</button>
-      <button id="btn-zh" onclick="setLang('zh')">中文</button>
     </div>
   </div>
 </div>
@@ -401,7 +344,7 @@
 <section id="categories">
   <div class="wrap">
     <div class="section-head">
-      <div class="eyebrow"><span class="eyebrow-dot"></span> <span data-lang="ru">Категории и формы</span><span data-lang="en" style="display:none">Categories & forms</span></div>
+      <div class="eyebrow"><span class="eyebrow-dot"></span> <span data-lang="ru">Категории и формы</span><span data-lang="en" style="display:none">Categories &amp; forms</span></div>
       <h2 data-lang="ru">Разложено, как в настоящей аптечке</h2>
       <h2 data-lang="en" style="display:none">Organized like a real cabinet</h2>
     </div>
@@ -409,13 +352,13 @@
       <span class="chip">👂 ухо</span><span class="chip">👄 горло</span><span class="chip">👃 нос</span>
       <span class="chip">🫃 живот</span><span class="chip">🌡️ температура</span><span class="chip">🤧 аллергия</span>
       <span class="chip">💊 боль</span><span class="chip">❤️ сердце</span><span class="chip">🧴 кожа</span>
-      <span class="chip">🩹 первая помощь</span><span class="chip">🌿 бады</span><span class="chip">📦 прочее</span>
+      <span class="chip">🩹 первая помощь</span><span class="chip">📦 прочее</span>
     </div>
     <div class="strip" data-lang="en" style="display:none">
       <span class="chip">👂 ear</span><span class="chip">👄 throat</span><span class="chip">👃 nose</span>
       <span class="chip">🫃 stomach</span><span class="chip">🌡️ fever</span><span class="chip">🤧 allergy</span>
       <span class="chip">💊 pain</span><span class="chip">❤️ heart</span><span class="chip">🧴 skin</span>
-      <span class="chip">🩹 first aid</span><span class="chip">🌿 supplements</span><span class="chip">📦 other</span>
+      <span class="chip">🩹 first aid</span><span class="chip">📦 other</span>
     </div>
   </div>
 </section>
@@ -515,77 +458,16 @@
   </div>
 </footer>
 
-<!-- Hidden SEO content for search engines — bilingual -->
-<div class="seo-only" aria-hidden="true">
-<h2>Аптечка — бот для учёта лекарств в Telegram</h2>
-<p>Бесплатный телеграм бот для управления домашней аптечкой. Контроль сроков годности лекарств,
-напоминания о приёме препаратов, поиск лекарств по названию и категории, консультант по симптомам.
-Бот поддерживает русский и английский языки. Домашняя аптечка онлайн, учёт медикаментов,
-лекарственные препараты, таблетки, сиропы, капли, мази, спреи, БАДы, витамины.</p>
-
-<h2>Aptechka — Medicine Tracker Telegram Bot</h2>
-<p>Free Telegram bot for home medicine management. Track medicine expiry dates, get dosage
-reminders, search by category, consult on symptoms. Bilingual support (Russian and English).
-Open source, no ads. Home pharmacy organizer, pill reminder, medication tracker, drug expiry
-monitor, health bot telegram, medicine cabinet digital, pharmacy management app.</p>
-
-<h2>Aptechka — Bot de Recordatorio de Medicamentos en Telegram</h2>
-<p>Bot gratuito de Telegram para gestionar el botiquín casero. Control de fechas de vencimiento de medicinas,
-recordatorios de dosis, búsqueda por categoría, consultor de síntomas. Código abierto, sin anuncios.
-Organizador de farmacia casera, recordatorio de pastillas, seguimiento de medicamentos,
-control de vencimiento de fármacos, bot de salud en telegram.</p>
-
-<h2>Aptechka — Medikamenten-Erinnerungs-Bot für Telegram</h2>
-<p>Kostenloser Telegram-Bot zur Verwaltung der Hausapotheke. Überwachung von Medikamentenhaltbarkeiten,
-Erinnerungen an die Einnahme, Suche nach Kategorien, Symptomberater. Open Source, ohne Werbung.
-Hausapothen-Organisator, Tabletten-Erinnerung, Medikamentenverfolgung, Arzneimittel-Ablaufüberwachung.
-Medikamenten-Tracking-Bot, Arzneimittel-Organizer, digitale Hausapotheke.</p>
-
-<h2>Aptechka — 药品管理 Telegram 机器人</h2>
-<p>免费的 Telegram 机器人，用于管理家庭药箱。追踪药品过期日期、服药提醒、按类别搜索、症状顾问。
-开源，无广告。家庭药箱管理，服药提醒机器人，药品追踪，过期药品监控，健康管理机器人。
-药物整理器，数字药箱，药箱管理应用。</p>
-
-<h3>Ключевые функции / Key Features</h3>
-<ul>
-<li>Срок годности лекарств / Medicine expiry tracking</li>
-<li>Напоминания о приёме / Dosage reminders</li>
-<li>Консультант: что принять от головной боли / Consultant: what to take for headache</li>
-<li>Поиск лекарств / Medicine search</li>
-<li>Категории: боль, горло, нос, температура, аллергия / Categories: pain, throat, nose, fever, allergy</li>
-<li>Дубликаты по действующему веществу / Duplicate active ingredient detection</li>
-<li>Инструкции к лекарствам / Medicine instructions</li>
-<li>Дозировка и время приёма / Dosage and intake times</li>
-<li>Детские лекарства / Children's medicines / Medicinas infantiles</li>
-<li>БАДы и витамины / Supplements and vitamins / Suplementos y vitaminas</li>
-<li>Архив и восстановление / Archive and restore / Archivo y restaurar</li>
-<li>Многоязычность RU/EN / Bilingual RU/EN / Multilingüe RU/EN</li>
-</ul>
-</div>
-
 <script>
 function setLang(lang){
-  document.documentElement.lang = lang;
-  document.documentElement.className = lang !== 'ru' ? 'lang-en' : '';
-  ['ru','en','de','zh'].forEach(l => {
-    const btn = document.getElementById('btn-' + l);
-    if (btn) btn.classList.toggle('active', l === lang);
-  });
+  const isEn = lang === 'en';
+  document.documentElement.lang = isEn ? 'en' : 'ru';
+  document.getElementById('btn-ru').classList.toggle('active', !isEn);
+  document.getElementById('btn-en').classList.toggle('active', isEn);
   document.querySelectorAll('[data-lang]').forEach(el => {
     const match = el.getAttribute('data-lang') === lang;
     el.style.display = match ? '' : 'none';
   });
-  // For languages without full translation (de/zh), show EN as fallback
-  if (lang === 'de' || lang === 'zh') {
-    document.querySelectorAll('[data-lang="en"]').forEach(el => {
-      // Only show EN element if there's no matching lang element
-      const parent = el.parentElement;
-      const hasLangMatch = parent.querySelector('[data-lang="' + lang + '"]');
-      if (!hasLangMatch) {
-        el.style.display = '';
-      }
-    });
-  }
   try { localStorage.setItem('aptechka-lang', lang); } catch(e){}
 }
 (function(){
@@ -594,6 +476,13 @@ function setLang(lang){
   setLang(saved);
 })();
 </script>
+
+
+<!-- Hidden bilingual SEO content -->
+<div style="position:absolute;left:-9999px;top:-9999px;width:1px;height:1px;overflow:hidden;" aria-hidden="true">
+<p>Aptechka — free Telegram bot for home medicine management. Track medicine expiry dates, dosage reminders, search by category, symptom consultant. Bilingual (RU/EN). Open source.
+Medikament Erinnerung Bot, Hausapotheke, Tabletten Erinnerung. 药品管理机器人, 药物提醒, 家用药箱. Recordatorio de medicamentos, botiquín casero.</p>
+</div>
 
 </body>
 </html>
