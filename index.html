@@ -93,6 +93,7 @@
     color:var(--ink-soft); transition:.2s;
   }
   .lang-toggle button.active{ background:var(--mint-deep); color:#fff; }
+  .lang-toggle button{ padding:6px 10px; font-size:0.74rem; }
 
   /* ---- hero ---- */
   .hero{ padding:76px 0 40px; }
@@ -237,6 +238,8 @@
     <div class="lang-toggle">
       <button id="btn-ru" class="active" onclick="setLang('ru')">RU</button>
       <button id="btn-en" onclick="setLang('en')">EN</button>
+      <button id="btn-de" onclick="setLang('de')">DE</button>
+      <button id="btn-zh" onclick="setLang('zh')">中文</button>
     </div>
   </div>
 </div>
@@ -460,13 +463,16 @@
 
 <script>
 function setLang(lang){
-  const isEn = lang === 'en';
-  document.documentElement.lang = isEn ? 'en' : 'ru';
-  document.getElementById('btn-ru').classList.toggle('active', !isEn);
-  document.getElementById('btn-en').classList.toggle('active', isEn);
+  var displayLang = lang;
+  // DE and ZH show EN content (no full translations on landing yet)
+  if(lang === 'de' || lang === 'zh') displayLang = 'en';
+  document.documentElement.lang = lang;
+  document.getElementById('btn-ru').classList.toggle('active', lang === 'ru');
+  document.getElementById('btn-en').classList.toggle('active', lang === 'en');
+  document.getElementById('btn-de').classList.toggle('active', lang === 'de');
+  document.getElementById('btn-zh').classList.toggle('active', lang === 'zh');
   document.querySelectorAll('[data-lang]').forEach(el => {
-    const match = el.getAttribute('data-lang') === lang;
-    el.style.display = match ? '' : 'none';
+    el.style.display = (el.getAttribute('data-lang') === displayLang) ? '' : 'none';
   });
   try { localStorage.setItem('aptechka-lang', lang); } catch(e){}
 }
