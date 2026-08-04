@@ -287,6 +287,8 @@
     <div class="lang-toggle">
       <button id="btn-ru" class="active" onclick="setLang('ru')">RU</button>
       <button id="btn-en" onclick="setLang('en')">EN</button>
+      <button id="btn-de" onclick="setLang('de')">DE</button>
+      <button id="btn-zh" onclick="setLang('zh')">中文</button>
     </div>
   </div>
 </div>
@@ -558,15 +560,27 @@ Medikamenten-Tracking-Bot, Arzneimittel-Organizer, digitale Hausapotheke.</p>
 
 <script>
 function setLang(lang){
-  const isEn = lang === 'en';
-  document.documentElement.lang = isEn ? 'en' : 'ru';
-  document.documentElement.className = isEn ? 'lang-en' : '';
-  document.getElementById('btn-ru').classList.toggle('active', !isEn);
-  document.getElementById('btn-en').classList.toggle('active', isEn);
+  document.documentElement.lang = lang;
+  document.documentElement.className = lang !== 'ru' ? 'lang-en' : '';
+  ['ru','en','de','zh'].forEach(l => {
+    const btn = document.getElementById('btn-' + l);
+    if (btn) btn.classList.toggle('active', l === lang);
+  });
   document.querySelectorAll('[data-lang]').forEach(el => {
     const match = el.getAttribute('data-lang') === lang;
     el.style.display = match ? '' : 'none';
   });
+  // For languages without full translation (de/zh), show EN as fallback
+  if (lang === 'de' || lang === 'zh') {
+    document.querySelectorAll('[data-lang="en"]').forEach(el => {
+      // Only show EN element if there's no matching lang element
+      const parent = el.parentElement;
+      const hasLangMatch = parent.querySelector('[data-lang="' + lang + '"]');
+      if (!hasLangMatch) {
+        el.style.display = '';
+      }
+    });
+  }
   try { localStorage.setItem('aptechka-lang', lang); } catch(e){}
 }
 (function(){
